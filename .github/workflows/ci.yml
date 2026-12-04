@@ -31,7 +31,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ts-graphviz/setup-graphviz@v2
       - uses: actions/setup-java@v6
         with:
@@ -52,7 +52,7 @@ jobs:
           CONFLUENCE_PASSWORD: ${{ secrets.CONFLUENCE_PASSWORD }}
 
       - name: Upload SARIF to Github
-        uses: github/codeql-action/upload-sarif@v7
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: target/jqassistant/report/sarif/jqassistant-sarif-report.json
           category: jQAssistant
