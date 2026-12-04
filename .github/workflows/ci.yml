@@ -45,8 +45,40 @@ jobs:
       - name: Build and test
         run: mvn --batch-mode verify
 
+      - name: Publish to Confluence
+        run: mvn --batch-mode asciidoc-confluence-publisher:publish -DskipTests -Dconfluence.convertOnly=false
+        env:
+          CONFLUENCE_USERNAME: ${{ secrets.CONFLUENCE_USERNAME }}
+          CONFLUENCE_PASSWORD: ${{ secrets.CONFLUENCE_PASSWORD }}
+
       - name: Upload SARIF to Github
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: jqassistant-sarif-report.json
           category: jQAssistant
+
+      - name: Upload Sonar-Issues to SonarCloud
+        run: |
+          if [[ "${{ github.actor != 'dependabot[bot]' }}" == "true" ]]; then
+              mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+              -Dsonar.host.url=https://sonarcloud.io \
+              -Dsonar.projectKey="jqassistant-tutorials_ddd-architecture-with-jmolecules" \
+              -Dsonar.organization="jqassistant-tutorials" \
+              -Dsonar.externalIssuesReportPaths=jqassistant-giif-report.json
+          fi
+        env:
+          SONAR_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload Sonar-Issues to SonarQube
+        run: |
+          if [[ ${{ github.actor != 'dependabot[bot]' }} = "true" ]]; then
+            mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+            -Dsonar.host.url="https://sonar-dev.jqassistant.org/sonar/" \
+            -Dsonar.jqassistant.disabled \
+            -Dsonar.projectKey="jqassistant-tutorials_ddd-architecture-with-jmolecules" \
+            -Dsonar.organization="jqassistant-tutorials" \
+            -Dsonar.externalIssuesReportPaths=jqassistant-giif-report.json
+          fi
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
