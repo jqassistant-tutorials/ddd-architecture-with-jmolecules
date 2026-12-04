@@ -51,12 +51,6 @@ jobs:
           CONFLUENCE_USERNAME: ${{ secrets.CONFLUENCE_USERNAME }}
           CONFLUENCE_PASSWORD: ${{ secrets.CONFLUENCE_PASSWORD }}
 
-      - name: Upload SARIF to Github
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: target/jqassistant/report/sarif/jqassistant-sarif-report.json
-          category: jQAssistant
-
       - name: Upload Sonar-Issues to SonarCloud
         if: github.actor != 'dependabot[bot]'
         run: |
@@ -80,3 +74,9 @@ jobs:
             -Dsonar.externalIssuesReportPaths=target/jqassistant/report/sonar-issues/jqassistant-sonar-issue-report.json
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - name: Upload SARIF to Github
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: target/jqassistant/report/sarif/jqassistant-sarif-report.json
+          category: jQAssistant
