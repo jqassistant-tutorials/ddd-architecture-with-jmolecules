@@ -64,7 +64,7 @@ jobs:
               -Dsonar.host.url=https://sonarcloud.io \
               -Dsonar.projectKey="jqassistant-tutorials_ddd-architecture-with-jmolecules" \
               -Dsonar.organization="jqassistant-tutorials" \
-              -Dsonar.externalIssuesReportPaths=jqassistant-giif-report.json
+              -Dsonar.externalIssuesReportPaths=jqassistant/report/sonar-issues/jqassistant-sonar-issue-report.json
           fi
         env:
           SONAR_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}
@@ -78,7 +78,7 @@ jobs:
             -Dsonar.jqassistant.disabled \
             -Dsonar.projectKey="jqassistant-tutorials_ddd-architecture-with-jmolecules" \
             -Dsonar.organization="jqassistant-tutorials" \
-            -Dsonar.externalIssuesReportPaths=jqassistant-giif-report.json
+            -Dsonar.externalIssuesReportPaths=jqassistant/report/sonar-issues/jqassistant-sonar-issue-report.json
           fi
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
