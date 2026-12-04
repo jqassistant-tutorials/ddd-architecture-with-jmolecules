@@ -19,8 +19,8 @@
     <properties>
         <java.version>25</java.version>
         <mapstruct.version>1.6.3</mapstruct.version>
-        <jmolecules.version>2.1.0</jmolecules.version>
-        <jqassistant.version>2.10.0-M3</jqassistant.version>
+        <jmolecules.version>2.0.1</jmolecules.version>
+        <jqassistant.version>2.10.0-M4</jqassistant.version>
         <asciidoctorj.extension.version>1.2.0-SNAPSHOT</asciidoctorj.extension.version>
         <asciidoctorj.diagram.version>3.2.1</asciidoctorj.diagram.version>
         <asciidoctorj.plantuml.version>1.2026.2</asciidoctorj.plantuml.version>
@@ -32,7 +32,6 @@
         <confluence.ancestorId>80052225</confluence.ancestorId>
         <confluence.convertOnly>true</confluence.convertOnly>
         <jqassistant-report-path>${session.executionRootDirectory}/target/jqassistant/jqassistant-report.xml</jqassistant-report-path>
-        <jqassistant.version>2.10.0-M4</jqassistant.version>
     </properties>
     <dependencies>
         <dependency>
@@ -128,6 +127,11 @@
                     <groupId>com.buschmais.jqassistant</groupId>
                     <artifactId>jqassistant-maven-plugin</artifactId>
                     <version>${jqassistant.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <artifactId>sonar-maven-plugin</artifactId>
+                    <version>5.6.0.6792</version>
                 </plugin>
             </plugins>
         </pluginManagement>
