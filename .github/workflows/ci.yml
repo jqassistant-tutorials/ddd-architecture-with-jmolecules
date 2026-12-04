@@ -31,7 +31,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - uses: ts-graphviz/setup-graphviz@v2
       - uses: actions/setup-java@v6
         with:
@@ -54,7 +54,7 @@ jobs:
       - name: Upload SARIF to Github
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: jqassistant-sarif-report.json
+          sarif_file: target/jqassistant/report/sarif/jqassistant-sarif-report.json
           category: jQAssistant
 
       - name: Upload Sonar-Issues to SonarCloud
@@ -64,7 +64,7 @@ jobs:
               -Dsonar.host.url=https://sonarcloud.io \
               -Dsonar.projectKey="jqassistant-tutorials_ddd-architecture-with-jmolecules" \
               -Dsonar.organization="jqassistant-tutorials" \
-              -Dsonar.externalIssuesReportPaths=jqassistant/report/sonar-issues/jqassistant-sonar-issue-report.json
+              -Dsonar.externalIssuesReportPaths=target/jqassistant/report/sonar-issues/jqassistant-sonar-issue-report.json
           fi
         env:
           SONAR_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}
@@ -78,7 +78,7 @@ jobs:
             -Dsonar.jqassistant.disabled \
             -Dsonar.projectKey="jqassistant-tutorials_ddd-architecture-with-jmolecules" \
             -Dsonar.organization="jqassistant-tutorials" \
-            -Dsonar.externalIssuesReportPaths=jqassistant/report/sonar-issues/jqassistant-sonar-issue-report.json
+            -Dsonar.externalIssuesReportPaths=target/jqassistant/report/sonar-issues/jqassistant-sonar-issue-report.json
           fi
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
