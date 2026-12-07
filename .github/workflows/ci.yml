@@ -74,7 +74,6 @@ jobs:
         run: |
             mvn --batch-mode org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
             -Dsonar.host.url="https://sonar-dev.jqassistant.org/sonar/" \
-            -Dsonar.jqassistant.disabled \
             -Dsonar.projectKey="jqassistant-tutorials_ddd-architecture-with-jmolecules" \
             -Dsonar.organization="jqassistant-tutorials" \
             -Dsonar.externalIssuesReportPaths="target/jqassistant/report/sonar-issue/jqassistant-sonar-issue-report.json"

@@ -19,7 +19,7 @@
             RETURN
                 model as Model, project as Project, dependency as Dependency
             ORDER BY
-                model, project.fqn, dependency.fqn
+                model.fqn, project.fqn, dependency.fqn
             ]]></cypher>
     </constraint>
 

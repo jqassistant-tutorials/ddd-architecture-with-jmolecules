@@ -51,4 +51,4 @@ jqassistant:
       continue-on-failure: true
       properties:
         plantuml.report.rendermode: elk
-        sonar.issue.report.default-location: pom.xml
+        sonar.issue.report.default-location: pom.xml   #this property is required for issues that cannot be linked to a specific file location.
