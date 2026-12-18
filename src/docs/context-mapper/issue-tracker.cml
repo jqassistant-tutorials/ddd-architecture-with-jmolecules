@@ -1,25 +1,34 @@
-ContextMap IssueTrackerContextMap {
+ContextMap IssueTracker {
 	type = SYSTEM_LANDSCAPE
 	state = TO_BE
 
 	contains User
 	contains Issue
+    contains Infrastructure
 
 	User [U] -> [D] Issue
+
+	Infrastructure [U] -> [D] User
+	Infrastructure [U] -> [D] Issue
 }
 
 /* Bounded Context Definitions */
 
 BoundedContext Issue implements IssueDomain
 BoundedContext User implements UserDomain
+BoundedContext Infrastructure implements InfrastructureDomain
 
 Domain IssueTrackerDomain {
-	Subdomain User {
-		type = GENERIC_SUBDOMAIN
-		domainVisionStatement = "Subdomain managing everything user-related."
-	}
-	Subdomain Issue {
+	Subdomain UserDomain {
 		type = CORE_DOMAIN
-		domainVisionStatement = "Subdomain managing issues."
+		domainVisionStatement = "Core domain for user management."
+	}
+	Subdomain IssueDomain {
+		type = CORE_DOMAIN
+		domainVisionStatement = "Core domain for issue management."
+	}
+	Subdomain InfrastructureDomain {
+		type = GENERIC_SUBDOMAIN
+		domainVisionStatement = "Provides infrastructure to be used by core domains."
 	}
 }

@@ -9,7 +9,7 @@ import org.jqassistant.demo.architecture.hexagonal.user.adapters.primary.rest.v1
 import org.jqassistant.demo.architecture.hexagonal.user.adapters.primary.rest.v1.users.api.model.CreateUserRequestDTO;
 import org.jqassistant.demo.architecture.hexagonal.user.adapters.primary.rest.v1.users.api.model.UserDTO;
 import org.jqassistant.demo.architecture.hexagonal.user.application.UserApplicationService;
-import org.jqassistant.demo.architecture.hexagonal.user.domain.model.User;
+import org.jqassistant.demo.architecture.hexagonal.user.application.model.User;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

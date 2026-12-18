@@ -5,12 +5,12 @@ import java.util.List;
 import java.util.Map;
 
 import org.jqassistant.demo.architecture.hexagonal.issue.application.IssueApplicationService;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.model.Comment;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.model.Issue;
-import org.jqassistant.demo.architecture.hexagonal.shared.domain.exception.NotFoundException;
+import org.jqassistant.demo.architecture.hexagonal.issue.application.model.Comment;
+import org.jqassistant.demo.architecture.hexagonal.issue.application.model.Issue;
+import org.jqassistant.demo.architecture.hexagonal.infrastructure.application.exception.NotFoundException;
 import org.jqassistant.demo.architecture.hexagonal.user.application.UserApplicationService;
 import org.jqassistant.demo.architecture.hexagonal.user.application.mapper.UserIdMapper;
-import org.jqassistant.demo.architecture.hexagonal.user.domain.model.User;
+import org.jqassistant.demo.architecture.hexagonal.user.application.model.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
-import static org.jqassistant.demo.architecture.hexagonal.issue.domain.model.IssueType.BUG;
+import static org.jqassistant.demo.architecture.hexagonal.issue.application.model.IssueType.BUG;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
@@ -214,7 +214,7 @@ public class IssuesApiControllerTest {
                 .getComments();
         assertThat(comments).isNotEmpty()
                 .hasSize(1);
-        Comment comment = comments.get(0);
+        Comment comment = comments.getFirst();
         assertThat(comment.getContent()).isEqualTo("comment content");
     }
 

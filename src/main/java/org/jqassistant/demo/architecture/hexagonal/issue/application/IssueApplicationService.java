@@ -2,12 +2,11 @@ package org.jqassistant.demo.architecture.hexagonal.issue.application;
 
 import lombok.RequiredArgsConstructor;
 import org.jmolecules.architecture.hexagonal.PrimaryPort;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.IssueRepository;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.model.Comment;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.model.Issue;
-import org.jqassistant.demo.architecture.hexagonal.shared.domain.exception.NotFoundException;
+import org.jqassistant.demo.architecture.hexagonal.issue.application.model.Comment;
+import org.jqassistant.demo.architecture.hexagonal.issue.application.model.Issue;
+import org.jqassistant.demo.architecture.hexagonal.infrastructure.application.exception.NotFoundException;
 import org.jqassistant.demo.architecture.hexagonal.user.application.UserApplicationService;
-import org.jqassistant.demo.architecture.hexagonal.user.domain.model.User;
+import org.jqassistant.demo.architecture.hexagonal.user.application.model.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -1,10 +1,10 @@
-package org.jqassistant.demo.architecture.hexagonal.user.domain;
+package org.jqassistant.demo.architecture.hexagonal.user.application;
 
 import java.util.List;
 import java.util.Optional;
 
 import org.jmolecules.architecture.hexagonal.SecondaryPort;
-import org.jqassistant.demo.architecture.hexagonal.user.domain.model.User;
+import org.jqassistant.demo.architecture.hexagonal.user.application.model.User;
 
 /**
  * Defines the user repository interface.

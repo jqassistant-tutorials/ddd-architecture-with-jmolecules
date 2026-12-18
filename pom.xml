@@ -14,14 +14,14 @@
     <version>1.0.0-SNAPSHOT</version>
     <packaging>war</packaging>
 
-    <description>Demo application for hexagonal architecture</description>
+    <description>Demo application for DDD/Hexagonal architecture</description>
 
     <properties>
         <java.version>25</java.version>
         <mapstruct.version>1.6.3</mapstruct.version>
-        <jmolecules.version>2.1.0</jmolecules.version>
+        <jmolecules.version>2026.0.0</jmolecules.version>
         <jqassistant.version>2.10.0-RC2</jqassistant.version>
-        <asciidoctorj.extension.version>1.2.0-SNAPSHOT</asciidoctorj.extension.version>
+        <asciidoctorj.extension.version>1.2.0-RC1</asciidoctorj.extension.version>
         <asciidoctorj.diagram.version>3.2.1</asciidoctorj.diagram.version>
         <asciidoctorj.plantuml.version>1.2026.2</asciidoctorj.plantuml.version>
         <!-- Confluence -->
@@ -33,6 +33,19 @@
         <confluence.convertOnly>true</confluence.convertOnly>
         <jqassistant-report-path>${session.executionRootDirectory}/target/jqassistant/jqassistant-report.xml</jqassistant-report-path>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.jmolecules</groupId>
+                <artifactId>jmolecules-bom</artifactId>
+                <version>${jmolecules.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -99,12 +112,10 @@
         <dependency>
             <groupId>org.jmolecules</groupId>
             <artifactId>jmolecules-ddd</artifactId>
-            <version>${jmolecules.version}</version>
         </dependency>
         <dependency>
             <groupId>org.jmolecules</groupId>
             <artifactId>jmolecules-hexagonal-architecture</artifactId>
-            <version>${jmolecules.version}</version>
         </dependency>
         <!-- Test -->
         <dependency>

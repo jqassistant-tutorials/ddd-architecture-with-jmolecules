@@ -1,11 +1,11 @@
-package org.jqassistant.demo.architecture.hexagonal.issue.domain.model;
+package org.jqassistant.demo.architecture.hexagonal.issue.application.model;
 
 import java.util.List;
 
 import jakarta.persistence.*;
 import lombok.*;
 import org.jmolecules.ddd.annotation.AggregateRoot;
-import org.jqassistant.demo.architecture.hexagonal.user.domain.model.User;
+import org.jqassistant.demo.architecture.hexagonal.user.application.model.User;
 
 @AggregateRoot
 @Entity

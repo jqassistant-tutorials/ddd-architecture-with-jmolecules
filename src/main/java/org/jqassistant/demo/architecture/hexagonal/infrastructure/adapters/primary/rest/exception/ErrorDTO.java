@@ -1,4 +1,4 @@
-package org.jqassistant.demo.architecture.hexagonal.shared.adapters.primary.rest.exception;
+package org.jqassistant.demo.architecture.hexagonal.infrastructure.adapters.primary.rest.exception;
 
 import com.buschmais.jqassistant.plugin.java.annotation.jQASuppress;
 

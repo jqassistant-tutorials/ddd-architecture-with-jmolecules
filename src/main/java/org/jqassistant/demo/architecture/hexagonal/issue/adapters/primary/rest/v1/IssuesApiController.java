@@ -9,8 +9,8 @@ import org.jqassistant.demo.architecture.hexagonal.issue.adapters.primary.rest.v
 import org.jqassistant.demo.architecture.hexagonal.issue.adapters.primary.rest.v1.issues.api.model.CreateIssueRequestDTO;
 import org.jqassistant.demo.architecture.hexagonal.issue.adapters.primary.rest.v1.issues.api.model.IssueDTO;
 import org.jqassistant.demo.architecture.hexagonal.issue.application.IssueApplicationService;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.model.Issue;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.model.IssueType;
+import org.jqassistant.demo.architecture.hexagonal.issue.application.model.Issue;
+import org.jqassistant.demo.architecture.hexagonal.issue.application.model.IssueType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
