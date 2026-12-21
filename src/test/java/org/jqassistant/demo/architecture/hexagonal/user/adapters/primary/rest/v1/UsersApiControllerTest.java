@@ -1,19 +1,5 @@
 package org.jqassistant.demo.architecture.hexagonal.user.adapters.primary.rest.v1;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-import org.jqassistant.demo.architecture.hexagonal.shared.domain.exception.NotFoundException;
-import org.jqassistant.demo.architecture.hexagonal.user.application.UserApplicationService;
-import org.jqassistant.demo.architecture.hexagonal.user.domain.model.User;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
-
-import static java.util.stream.Collectors.toList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
@@ -23,7 +9,23 @@ import static org.mockito.Mockito.verify;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.jqassistant.demo.architecture.hexagonal.infrastructure.application.exception.NotFoundException;
+import org.jqassistant.demo.architecture.hexagonal.user.application.UserApplicationService;
+import org.jqassistant.demo.architecture.hexagonal.user.application.model.User;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest({ UsersApiController.class, UserDTOMapper.class })
 public class UsersApiControllerTest {
@@ -52,9 +54,7 @@ public class UsersApiControllerTest {
         }).when(userApplicationService)
                 .create(any(User.class));
 
-        doAnswer(invocation -> users.values()
-                .stream()
-                .collect(toList())).when(userApplicationService)
+        doAnswer(invocation -> new ArrayList<>(users.values())).when(userApplicationService)
                 .findAll();
 
         doAnswer(invocation -> {

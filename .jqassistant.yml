@@ -30,11 +30,9 @@ jqassistant:
   scan:
     include:
       files:
-        - ${project.basedir}/src/docs/context-mapper
+        - ${project.basedir}/src/docs/context-mapper/issue-tracker.cml
         - .git
   analyze:
-    rule:
-      default-concept-severity: INFO
     groups:
       - jmolecules-ddd:Strict
       - jmolecules-hexagonal:Default
@@ -44,7 +42,6 @@ jqassistant:
       - spring-boot:Strict
     concepts:
       - codecharta-java:TypeReport
-    execute-applied-concepts: true
     baseline:
       enabled: true
     report:

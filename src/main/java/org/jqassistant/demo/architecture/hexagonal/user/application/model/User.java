@@ -1,4 +1,4 @@
-package org.jqassistant.demo.architecture.hexagonal.user.domain.model;
+package org.jqassistant.demo.architecture.hexagonal.user.application.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

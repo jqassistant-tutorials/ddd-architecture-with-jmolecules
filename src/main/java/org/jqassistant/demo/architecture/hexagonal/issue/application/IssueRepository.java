@@ -1,10 +1,10 @@
-package org.jqassistant.demo.architecture.hexagonal.issue.domain;
+package org.jqassistant.demo.architecture.hexagonal.issue.application;
 
 import java.util.List;
 import java.util.Optional;
 
 import org.jmolecules.architecture.hexagonal.SecondaryPort;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.model.Issue;
+import org.jqassistant.demo.architecture.hexagonal.issue.application.model.Issue;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
