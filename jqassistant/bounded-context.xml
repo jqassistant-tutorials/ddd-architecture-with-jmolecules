@@ -47,7 +47,9 @@
             SET
               layer:Layer
             RETURN
-              *
+              boundedContext as BoundedContext, layer as Layer
+            ORDER BY
+              boundedContext.fqn, layer.fqn
         ]]></cypher>
     </concept>
 

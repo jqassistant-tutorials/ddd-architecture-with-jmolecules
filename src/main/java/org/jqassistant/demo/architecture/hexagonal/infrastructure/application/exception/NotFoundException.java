@@ -1,4 +1,4 @@
-package org.jqassistant.demo.architecture.hexagonal.shared.domain.exception;
+package org.jqassistant.demo.architecture.hexagonal.infrastructure.application.exception;
 
 public class NotFoundException extends RuntimeException {
 

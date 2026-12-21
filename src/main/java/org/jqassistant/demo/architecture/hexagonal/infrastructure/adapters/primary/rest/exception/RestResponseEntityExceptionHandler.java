@@ -1,6 +1,6 @@
-package org.jqassistant.demo.architecture.hexagonal.shared.adapters.primary.rest.exception;
+package org.jqassistant.demo.architecture.hexagonal.infrastructure.adapters.primary.rest.exception;
 
-import org.jqassistant.demo.architecture.hexagonal.shared.domain.exception.NotFoundException;
+import org.jqassistant.demo.architecture.hexagonal.infrastructure.application.exception.NotFoundException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;

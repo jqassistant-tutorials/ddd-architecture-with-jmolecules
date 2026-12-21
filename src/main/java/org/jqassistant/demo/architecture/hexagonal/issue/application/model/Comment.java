@@ -1,4 +1,4 @@
-package org.jqassistant.demo.architecture.hexagonal.issue.domain.model;
+package org.jqassistant.demo.architecture.hexagonal.issue.application.model;
 
 import jakarta.persistence.Embeddable;
 import lombok.*;

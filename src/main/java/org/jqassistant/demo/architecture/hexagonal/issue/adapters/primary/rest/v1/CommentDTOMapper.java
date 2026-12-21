@@ -1,7 +1,7 @@
 package org.jqassistant.demo.architecture.hexagonal.issue.adapters.primary.rest.v1;
 
 import org.jqassistant.demo.architecture.hexagonal.issue.adapters.primary.rest.v1.issues.api.model.CommentDTO;
-import org.jqassistant.demo.architecture.hexagonal.issue.domain.model.Comment;
+import org.jqassistant.demo.architecture.hexagonal.issue.application.model.Comment;
 import org.mapstruct.Mapper;
 
 /**

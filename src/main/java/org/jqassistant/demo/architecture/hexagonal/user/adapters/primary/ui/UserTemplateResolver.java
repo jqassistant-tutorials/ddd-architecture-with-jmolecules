@@ -1,4 +1,4 @@
-package org.jqassistant.demo.architecture.hexagonal.user.config.thymeleaf;
+package org.jqassistant.demo.architecture.hexagonal.user.adapters.primary.ui;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
