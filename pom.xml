@@ -29,7 +29,7 @@
         <asciidoctorj.diagram.version>3.2.1</asciidoctorj.diagram.version>
         <asciidoctorj.plantuml.version>1.2026.2</asciidoctorj.plantuml.version>
         <!-- Confluence -->
-        <asciidoc-confluence-publisher-maven-plugin.version>0.36.0</asciidoc-confluence-publisher-maven-plugin.version>
+        <asciidoc-confluence-publisher-maven-plugin.version>0.37.0</asciidoc-confluence-publisher-maven-plugin.version>
         <confluence.url>https://buschmais.atlassian.net/wiki</confluence.url>
         <confluence.username>${env.CONFLUENCE_USERNAME}</confluence.username>
         <confluence.password>${env.CONFLUENCE_PASSWORD}</confluence.password>
