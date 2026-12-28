@@ -46,6 +46,7 @@ jobs:
         run: mvn --batch-mode verify
 
       - name: Publish to Confluence
+        if: github.ref == 'refs/heads/main'
         run: mvn --batch-mode asciidoc-confluence-publisher:publish -DskipTests -Dconfluence.convertOnly=false
         env:
           CONFLUENCE_USERNAME: ${{ secrets.CONFLUENCE_USERNAME }}
