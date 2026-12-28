@@ -18,24 +18,74 @@
 
     <properties>
         <java.version>25</java.version>
-        <mapstruct.version>1.6.3</mapstruct.version>
-        <jmolecules.version>2.0.1</jmolecules.version>
+        <jmolecules-bom.version>2026.0.0</jmolecules-bom.version>
         <jqassistant.version>2.10.0-RC2</jqassistant.version>
+        <!-- MapStruct & Lombok -->
+        <mapstruct.version>1.6.3</mapstruct.version>
+        <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+        <!-- Asciidoctor -->
+        <asciidoctor-maven-plugin.version>3.2.0</asciidoctor-maven-plugin.version>
         <asciidoctorj.extension.version>1.2.0-RC1</asciidoctorj.extension.version>
         <asciidoctorj.diagram.version>3.2.1</asciidoctorj.diagram.version>
         <asciidoctorj.plantuml.version>1.2026.2</asciidoctorj.plantuml.version>
         <!-- Confluence -->
+        <asciidoc-confluence-publisher-maven-plugin.version>0.36.0</asciidoc-confluence-publisher-maven-plugin.version>
         <confluence.url>https://buschmais.atlassian.net/wiki</confluence.url>
-        <confluence.username>confluence</confluence.username>
-        <confluence.password>confluence</confluence.password>
+        <confluence.username>${env.CONFLUENCE_USERNAME}</confluence.username>
+        <confluence.password>${env.CONFLUENCE_PASSWORD}</confluence.password>
         <confluence.spaceKey>development</confluence.spaceKey>
         <confluence.ancestorId>80052225</confluence.ancestorId>
         <confluence.convertOnly>true</confluence.convertOnly>
         <confluence.maxRequestsPerSecond>0.7</confluence.maxRequestsPerSecond>
         <jqassistant-report-path>${session.executionRootDirectory}/target/jqassistant/jqassistant-report.xml</jqassistant-report-path>
+        <!-- SonarQube -->
+        <sonar-maven-plugin.version>5.6.0.6792</sonar-maven-plugin.version>
+        <!-- OpenAPI -->
+        <openapi-generator-maven-plugin.version>7.28.0</openapi-generator-maven-plugin.version>
     </properties>
 
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.jmolecules</groupId>
+                <artifactId>jmolecules-bom</artifactId>
+                <version>${jmolecules-bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations</artifactId>
+                <version>2.2.55</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openapitools</groupId>
+                <artifactId>jackson-databind-nullable</artifactId>
+                <version>0.2.13</version>
+            </dependency>
+            <dependency>
+                <groupId>org.webjars</groupId>
+                <artifactId>bootstrap</artifactId>
+                <version>5.3.8</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct</artifactId>
+                <version>${mapstruct.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
+        <!-- jQAssistant -->
+        <dependency>
+            <groupId>com.buschmais.jqassistant.plugin</groupId>
+            <artifactId>java-annotation</artifactId>
+            <!-- This version declaration is suppressed in jqassistant/jqassistant-baseline.xml -->
+            <version>${jqassistant.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Spring -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -53,12 +103,10 @@
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-annotations</artifactId>
-            <version>2.2.55</version>
         </dependency>
         <dependency>
             <groupId>org.openapitools</groupId>
             <artifactId>jackson-databind-nullable</artifactId>
-            <version>0.2.13</version>
         </dependency>
         <dependency>
             <groupId>org.hibernate.validator</groupId>
@@ -72,7 +120,6 @@
         <dependency>
             <groupId>org.webjars</groupId>
             <artifactId>bootstrap</artifactId>
-            <version>5.3.8</version>
         </dependency>
         <!-- Lombok & Mapstruct -->
         <dependency>
@@ -82,7 +129,6 @@
         <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
-            <version>${mapstruct.version}</version>
         </dependency>
         <!-- H2 -->
         <dependency>
@@ -90,23 +136,14 @@
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
         </dependency>
-        <!-- jQAssistant -->
-        <dependency>
-            <groupId>com.buschmais.jqassistant.plugin</groupId>
-            <artifactId>java-annotation</artifactId>
-            <version>${jqassistant.version}</version>
-            <scope>provided</scope>
-        </dependency>
         <!-- jMolecules -->
         <dependency>
             <groupId>org.jmolecules</groupId>
             <artifactId>jmolecules-ddd</artifactId>
-            <version>${jmolecules.version}</version>
         </dependency>
         <dependency>
             <groupId>org.jmolecules</groupId>
             <artifactId>jmolecules-hexagonal-architecture</artifactId>
-            <version>${jmolecules.version}</version>
         </dependency>
         <!-- Test -->
         <dependency>
@@ -133,16 +170,66 @@
                 <plugin>
                     <groupId>org.sonarsource.scanner.maven</groupId>
                     <artifactId>sonar-maven-plugin</artifactId>
-                    <version>5.6.0.6792</version>
+                    <version>${sonar-maven-plugin.version}</version>
+                </plugin>
+
+                <!-- Confluence Publisher -->
+                <plugin>
+                    <groupId>org.sahli.asciidoc.confluence.publisher</groupId>
+                    <artifactId>asciidoc-confluence-publisher-maven-plugin</artifactId>
+                    <version>${asciidoc-confluence-publisher-maven-plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <id>default-cli</id>
+                            <goals>
+                                <goal>publish</goal>
+                            </goals>
+                            <configuration>
+                                <asciidocRootFolder>src/docs/asciidoc/src</asciidocRootFolder>
+                                <rootConfluenceUrl>${confluence.url}</rootConfluenceUrl>
+                                <username>${confluence.username}</username>
+                                <password>${confluence.password}</password>
+                                <pageTitlePrefix xml:space="preserve">[DDD]</pageTitlePrefix>
+                                <spaceKey>${confluence.spaceKey}</spaceKey>
+                                <ancestorId>${confluence.ancestorId}</ancestorId>
+                                <convertOnly>${confluence.convertOnly}</convertOnly>
+                                <maxRequestsPerSecond>${confluence.maxRequestsPerSecond}</maxRequestsPerSecond>
+                                <notifyWatchers>false</notifyWatchers>
+                                <maxRequestsPerSecond>10</maxRequestsPerSecond>
+                                <attributes>
+                                    <confluence/>
+                                    <jqassistant-report-path>${jqassistant-report-path}</jqassistant-report-path>
+                                </attributes>
+                            </configuration>
+                        </execution>
+                    </executions>
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.jqassistant.tooling.asciidoctorj</groupId>
+                            <artifactId>jqassistant-asciidoctorj-extensions</artifactId>
+                            <version>${asciidoctorj.extension.version}</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>org.asciidoctor</groupId>
+                            <artifactId>asciidoctorj-diagram</artifactId>
+                            <version>${asciidoctorj.diagram.version}</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>org.asciidoctor</groupId>
+                            <artifactId>asciidoctorj-diagram-plantuml</artifactId>
+                            <version>${asciidoctorj.plantuml.version}</version>
+                        </dependency>
+                    </dependencies>
                 </plugin>
             </plugins>
         </pluginManagement>
+
         <plugins>
             <plugin>
                 <!-- OpenAPI Generator -->
                 <groupId>org.openapitools</groupId>
                 <artifactId>openapi-generator-maven-plugin</artifactId>
-                <version>7.28.0</version>
+                <version>${openapi-generator-maven-plugin.version}</version>
                 <configuration>
                     <generatorName>spring</generatorName>
                     <modelNameSuffix>DTO</modelNameSuffix>
@@ -199,11 +286,11 @@
                             <artifactId>lombok</artifactId>
                             <version>${lombok.version}</version>
                         </path>
-                        <dependency>
+                        <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok-mapstruct-binding</artifactId>
-                            <version>0.2.0</version>
-                        </dependency>
+                            <version>${lombok-mapstruct-binding.version}</version>
+                        </path>
                         <path>
                             <groupId>org.mapstruct</groupId>
                             <artifactId>mapstruct-processor</artifactId>
@@ -223,148 +310,71 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+            <plugin>
+                <groupId>com.buschmais.jqassistant</groupId>
+                <artifactId>jqassistant-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-cli</id>
+                        <goals>
+                            <goal>scan</goal>
+                            <goal>analyze</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.asciidoctor</groupId>
+                <artifactId>asciidoctor-maven-plugin</artifactId>
+                <version>${asciidoctor-maven-plugin.version}</version>
+                <configuration>
+                    <sourceDocumentName>arc42.adoc</sourceDocumentName>
+                    <requires>
+                        <require>asciidoctor-diagram</require>
+                    </requires>
+                    <attributes>
+                        <toc>left</toc>
+                        <imagesdir>./</imagesdir>
+                        <jqassistant-report-path>${project.build.directory}/jqassistant/jqassistant-report.xml</jqassistant-report-path>
+                    </attributes>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>default-cli</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>process-asciidoc</goal>
+                        </goals>
+                        <configuration>
+                            <backend>html5</backend>
+                            <logHandler>
+                                <outputToConsole>true</outputToConsole>
+                                <failIf>
+                                    <severity>WARN</severity>
+                                </failIf>
+                            </logHandler>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.jqassistant.tooling.asciidoctorj</groupId>
+                        <artifactId>jqassistant-asciidoctorj-extensions</artifactId>
+                        <version>${asciidoctorj.extension.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.asciidoctor</groupId>
+                        <artifactId>asciidoctorj-diagram</artifactId>
+                        <version>${asciidoctorj.diagram.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.asciidoctor</groupId>
+                        <artifactId>asciidoctorj-diagram-plantuml</artifactId>
+                        <version>${asciidoctorj.plantuml.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
         </plugins>
     </build>
-
-    <profiles>
-        <profile>
-            <id>jQA</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>com.buschmais.jqassistant</groupId>
-                        <artifactId>jqassistant-maven-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>default-cli</id>
-                                <goals>
-                                    <goal>scan</goal>
-                                    <goal>analyze</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.asciidoctor</groupId>
-                        <artifactId>asciidoctor-maven-plugin</artifactId>
-                        <version>3.2.0</version>
-                        <configuration>
-                            <sourceDocumentName>arc42.adoc</sourceDocumentName>
-                            <requires>
-                                <require>asciidoctor-diagram</require>
-                            </requires>
-                            <attributes>
-                                <toc>left</toc>
-                                <imagesdir>./</imagesdir>
-                                <jqassistant-report-path>${project.build.directory}/jqassistant/jqassistant-report.xml</jqassistant-report-path>
-                            </attributes>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <id>default-cli</id>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>process-asciidoc</goal>
-                                </goals>
-                                <configuration>
-                                    <backend>html5</backend>
-                                    <logHandler>
-                                        <outputToConsole>true</outputToConsole>
-                                        <failIf>
-                                            <severity>WARN</severity>
-                                        </failIf>
-                                    </logHandler>
-                                </configuration>
-                            </execution>
-                        </executions>
-                        <dependencies>
-                            <dependency>
-                                <groupId>org.jqassistant.tooling.asciidoctorj</groupId>
-                                <artifactId>jqassistant-asciidoctorj-extensions</artifactId>
-                                <version>${asciidoctorj.extension.version}</version>
-                            </dependency>
-                            <dependency>
-                                <groupId>org.asciidoctor</groupId>
-                                <artifactId>asciidoctorj-diagram</artifactId>
-                                <version>${asciidoctorj.diagram.version}</version>
-                            </dependency>
-                            <dependency>
-                                <groupId>org.asciidoctor</groupId>
-                                <artifactId>asciidoctorj-diagram-plantuml</artifactId>
-                                <version>${asciidoctorj.plantuml.version}</version>
-                            </dependency>
-                        </dependencies>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <profile>
-            <id>publish-to-confluence</id>
-            <activation>
-                <property>
-                    <name>env.CONFLUENCE_USERNAME</name>
-                </property>
-            </activation>
-            <properties>
-                <confluence.username>${env.CONFLUENCE_USERNAME}</confluence.username>
-                <confluence.password>${env.CONFLUENCE_PASSWORD}</confluence.password>
-            </properties>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.sahli.asciidoc.confluence.publisher</groupId>
-                        <artifactId>asciidoc-confluence-publisher-maven-plugin</artifactId>
-                        <version>0.36.0</version>
-                        <executions>
-                            <execution>
-                                <id>default-cli</id>
-                                <goals>
-                                    <goal>publish</goal>
-                                </goals>
-                                <phase>verify</phase>
-                                <configuration>
-                                    <asciidocRootFolder>src/docs/asciidoc/src</asciidocRootFolder>
-                                    <rootConfluenceUrl>${confluence.url}</rootConfluenceUrl>
-                                    <username>${confluence.username}</username>
-                                    <password>${confluence.password}</password>
-                                    <pageTitlePrefix xml:space="preserve">[DDD]</pageTitlePrefix>
-                                    <spaceKey>${confluence.spaceKey}</spaceKey>
-                                    <ancestorId>${confluence.ancestorId}</ancestorId>
-                                    <convertOnly>${confluence.convertOnly}</convertOnly>
-                                    <maxRequestsPerSecond>${confluence.maxRequestsPerSecond}</maxRequestsPerSecond>
-                                    <notifyWatchers>false</notifyWatchers>
-                                    <maxRequestsPerSecond>10</maxRequestsPerSecond>
-                                    <attributes>
-                                        <confluence />
-                                        <jqassistant-report-path>${jqassistant-report-path}</jqassistant-report-path>
-                                    </attributes>
-                                </configuration>
-                            </execution>
-                        </executions>
-                        <dependencies>
-                            <dependency>
-                                <groupId>org.jqassistant.tooling.asciidoctorj</groupId>
-                                <artifactId>jqassistant-asciidoctorj-extensions</artifactId>
-                                <version>${asciidoctorj.extension.version}</version>
-                            </dependency>
-                            <dependency>
-                                <groupId>org.asciidoctor</groupId>
-                                <artifactId>asciidoctorj-diagram</artifactId>
-                                <version>${asciidoctorj.diagram.version}</version>
-                            </dependency>
-                            <dependency>
-                                <groupId>org.asciidoctor</groupId>
-                                <artifactId>asciidoctorj-diagram-plantuml</artifactId>
-                                <version>${asciidoctorj.plantuml.version}</version>
-                            </dependency>
-                        </dependencies>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
 
 </project>
